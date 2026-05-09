@@ -1,0 +1,46 @@
+services:
+  web:
+    build: .
+    image: estoque-unopar-web:dev
+    container_name: estoque-unopar-web
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app/src
+      - ./manage.py:/app/manage.py
+      - sqlite-data:/app/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/data/db.sqlite3}
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: false
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: estoque-unopar-postgres
+    profiles:
+      - postgres
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
+  postgres-data:

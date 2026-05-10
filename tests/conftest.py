@@ -22,6 +22,17 @@ def stock_location(db):
 
 
 @pytest.fixture
+def second_stock_location(db):
+    """Cria uma localização alternativa de estoque para testes de atualização."""
+    return StockLocation.objects.create(
+        warehouse="Secondary Warehouse",
+        aisle="B",
+        shelf="2",
+        position="05",
+    )
+
+
+@pytest.fixture
 def category(db):
     """Cria uma categoria padrão."""
     return Category.objects.create(

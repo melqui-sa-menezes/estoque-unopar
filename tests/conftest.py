@@ -50,5 +50,7 @@ def product(db, category, stock_location):
         category=category,
         quantity_on_hand=10,
         unit_price=Decimal("1500.00"),
+        minimum_stock_level=5,
+        maximum_stock_level=50,
         stock_location=stock_location,
     )

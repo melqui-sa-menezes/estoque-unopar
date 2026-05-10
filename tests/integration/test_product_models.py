@@ -90,6 +90,8 @@ class TestProduct:
             category=category,
             quantity_on_hand=5,
             unit_price=Decimal("99.99"),
+            minimum_stock_level=0,
+            maximum_stock_level=100,
             stock_location=stock_location,
         )
 
@@ -108,6 +110,8 @@ class TestProduct:
                 category=category,
                 quantity_on_hand=-1,
                 unit_price=Decimal("50.00"),
+                minimum_stock_level=0,
+                maximum_stock_level=100,
                 stock_location=stock_location,
             )
 
@@ -131,6 +135,8 @@ class TestProduct:
             category=category,
             quantity_on_hand=100,
             unit_price=Decimal("0.00"),
+            minimum_stock_level=0,
+            maximum_stock_level=100,
             stock_location=stock_location,
         )
 
@@ -143,6 +149,8 @@ class TestProduct:
             category=category,
             quantity_on_hand=0,
             unit_price=Decimal("50.00"),
+            minimum_stock_level=0,
+            maximum_stock_level=100,
             stock_location=stock_location,
         )
 
@@ -174,6 +182,8 @@ class TestProduct:
             category=category,
             quantity_on_hand=10,
             unit_price=Decimal("25.00"),
+            minimum_stock_level=0,
+            maximum_stock_level=100,
             stock_location=stock_location,
         )
 
@@ -197,6 +207,8 @@ class TestProduct:
             category=category,
             quantity_on_hand=1,
             unit_price=price,
+            minimum_stock_level=0,
+            maximum_stock_level=100,
             stock_location=stock_location,
         )
 

@@ -1,5 +1,5 @@
 .PHONY: help install sync lock run test test-unit test-integration test-cov \
-        lint format check migrate makemigrations shell superuser clean
+        lint format check migrate makemigrations shell superuser loaddata seed clean
 
 PYTHON := uv run python
 MANAGE := $(PYTHON) manage.py
@@ -13,6 +13,8 @@ help:
 	@echo "  run             Inicia servidor de desenvolvimento"
 	@echo "  migrate         Aplica migrations"
 	@echo "  makemigrations  Cria novas migrations"
+	@echo "  loaddata        Carrega fixtures de dados de exemplo"
+	@echo "  seed            Aplica migrations e carrega fixtures"
 	@echo "  superuser       Cria superusuario Django"
 	@echo "  shell           Django shell"
 	@echo "  test            Roda todos os testes"
@@ -45,6 +47,12 @@ makemigrations:
 
 superuser:
 	PYTHONPATH=$(PYTHONPATH) $(MANAGE) createsuperuser
+
+loaddata:
+	PYTHONPATH=$(PYTHONPATH) $(MANAGE) loaddata locations categories products movements
+
+seed: migrate loaddata
+	@echo "Database seeded with sample data"
 
 shell:
 	PYTHONPATH=$(PYTHONPATH) $(MANAGE) shell

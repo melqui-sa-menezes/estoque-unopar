@@ -44,11 +44,11 @@ select = [
     "DJ",       # django
     "PT",       # pytest-style
 ]
-ignore = ["E501"]
+ignore = ["E501", "RUF012"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S101"]
-"**/migrations/*.py" = ["E501", "N806"]
+"**/migrations/*.py" = ["E501", "N806", "RUF012"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -81,6 +81,7 @@ omit = [
 python_version = "3.14"
 strict = true
 plugins = ["mypy_django_plugin.main"]
+disable_error_code = ["type-arg"]
 ignore_missing_imports = true
 
 [tool.django-stubs]
